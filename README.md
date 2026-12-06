@@ -31,3 +31,35 @@ Facebook does not allow other websites to embed personal profiles or read their 
 ## Run locally
 
 Open `index.html` in any modern browser. No build step or dependencies.
+
+## Deploy with Docker / Azure Container Apps
+
+The repo includes a `Dockerfile` that serves the dashboard with nginx on port 80 (health check at `/healthz`).
+
+**Live on Azure:** https://fb-profile-dashboard.niceisland-98b2611a.centralindia.azurecontainerapps.io/
+
+Run locally with Docker:
+
+```bash
+docker build -t facebook-profile-dashboard .
+docker run -p 8080:80 facebook-profile-dashboard
+# open http://localhost:8080
+```
+
+Build in Azure Container Registry (no local Docker needed) and update the Container App:
+
+```bash
+az acr build -r <registry> -t facebook-profile-dashboard:v2 .
+az containerapp update -g <resource-group> -n <app-name> \
+  --image <registry>.azurecr.io/facebook-profile-dashboard:v2
+```
+
+First-time setup of a new Container App:
+
+```bash
+az containerapp create -g <resource-group> -n <app-name> --environment <env> \
+  --image <registry>.azurecr.io/facebook-profile-dashboard:v1 \
+  --registry-server <registry>.azurecr.io --registry-identity system \
+  --ingress external --target-port 80 --cpu 0.25 --memory 0.5Gi \
+  --min-replicas 0 --max-replicas 2
+```

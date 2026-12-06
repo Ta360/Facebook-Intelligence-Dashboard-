@@ -2,7 +2,7 @@
 
 A single-page dashboard: paste any Facebook profile, page or group link and open the full profile on Facebook, with search analytics.
 
-**Live:** https://ta360.github.io/facebook-profile-dashboard/
+**Live:** https://ta360.github.io/Facebook-Dashboard/
 
 ## Features
 
